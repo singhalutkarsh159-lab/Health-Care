@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareHealth — Healthcare Appointment & Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =================================================================
+     PATIENT PORTAL VIEW
+================================================================== -->
+<div id="patientPortal">
+
+    <!-- Emergency Topbar -->
+    <div class="emergency-topbar">
+        <div class="topbar-inner">
+            <div class="topbar-left">
+                <span class="pulse-dot"></span>
+                <span><strong>24/7 Medical Emergency?</strong> National Ambulance: <strong>108</strong> &nbsp;|&nbsp; Hospital Direct: <strong>+91 120 456 7890</strong></span>
+            </div>
+            <a href="#ambulance" class="topbar-cta">Dispatch Ambulance Now →</a>
+        </div>
+    </div>
+
+    <!-- Glassmorphic Navbar -->
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="#home" class="brand">
+                <span class="brand-mark">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                CareHealth
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#doctors">Doctors &amp; OPD</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#appointment">Book Slot</a></li>
+                <li><a href="#faq">FAQs</a></li>
+                <li><a href="#ambulance" style="color:var(--crimson);">Emergency</a></li>
+            </ul>
+
+            <div class="nav-actions" id="desktopNavActions"></div>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#services" onclick="closeMobileMenu()">Services</a>
+            <a href="#doctors" onclick="closeMobileMenu()">Doctors &amp; OPD</a>
+            <a href="#packages" onclick="closeMobileMenu()">Health Packages</a>
+            <a href="#appointment" onclick="closeMobileMenu()">Book Appointment</a>
+            <a href="#ambulance" onclick="closeMobileMenu()" style="color:var(--crimson);font-weight:700;">Emergency Ambulance</a>
+            <div id="mobileNavActions" style="display:flex;gap:0.5rem;flex-wrap:wrap;padding-top:0.5rem;border-top:1px solid var(--border);"></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-eyebrow">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    Trusted Multi-Specialty Care in Delhi-NCR
+                </div>
+                <h1>Modern Healthcare &amp; <span>Instant OPD Booking</span></h1>
+                <p class="hero-desc">Book verified specialists online, compare live OPD schedules, choose preventive lab packages, or dispatch an ICU ambulance across Ghaziabad &amp; NH-58 in seconds.</p>
+                <div class="hero-actions">
+                    <a href="#appointment" class="btn btn-primary">Book Appointment</a>
+                    <a href="#ambulance" class="btn btn-danger">Emergency Ambulance</a>
+                    <button class="btn btn-outline" onclick="openMyBookingsModal()">Track My Bookings</button>
+                </div>
+                <div class="hero-trust">
+                    <span>✓ Zero Online Booking Fee</span>
+                    <span>✓ Instant Digital QR Token</span>
+                    <span>✓ Pay via UPI / Card / Cash</span>
+                </div>
+            </div>
+
+            <!-- Live Hospital Showcase Card -->
+            <div class="status-showcase">
+                <div class="showcase-head">
+                    <h3>CareHealth Live Hospital Status</h3>
+                    <span class="live-pill"><i></i> OPD Open</span>
+                </div>
+                <div class="showcase-metrics">
+                    <div class="mini-metric">
+                        <small>Active Specialists</small>
+                        <strong id="heroActiveDocs">4</strong>
+                    </div>
+                    <div class="mini-metric">
+                        <small>Avg. Ambulance ETA</small>
+                        <strong style="color:var(--crimson);">15 Mins</strong>
+                    </div>
+                    <div class="mini-metric">
+                        <small>Emergency Fleet</small>
+                        <strong style="color:var(--teal);">BLS &amp; ICU</strong>
+                    </div>
+                    <div class="mini-metric">
+                        <small>Lab Report TAT</small>
+                        <strong>6 Hours</strong>
+                    </div>
+                </div>
+                <div class="showcase-slot">
+                    <div>
+                        <strong>Next Available OPD Slot</strong>
+                        <p>Today • General Medicine &amp; Cardiology</p>
+                    </div>
+                    <a href="#appointment" class="btn btn-primary btn-sm">Reserve</a>
+                </div>
+                <div class="showcase-footer">
+                    <span>KIET NH-58 Corridor, Ghaziabad</span>
+                    <button class="btn btn-ghost btn-sm" style="color:var(--primary);" onclick="openAuthModal('owner')">Hospital Admin Login →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overlapping Bento Stats -->
+    <div class="bento-stats-wrap">
+        <div class="bento-stats">
+            <div class="bento-stat">
+                <div class="bento-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div><h3>15 Mins</h3><p>Avg. Ambulance Response</p></div>
+            </div>
+            <div class="bento-stat">
+                <div class="bento-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div><h3>100%</h3><p>Verified MD/MS Specialists</p></div>
+            </div>
+            <div class="bento-stat">
+                <div class="bento-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div><h3>24 / 7</h3><p>Emergency &amp; Pharmacy</p></div>
+            </div>
+            <div class="bento-stat">
+                <div class="bento-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
+                <div><h3>₹0 Fee</h3><p>Free Online Reservation</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Clinical Departments</span>
+                <h2>Comprehensive Healthcare Services</h2>
+                <p>Modern diagnostics, specialist OPD consultations, and round-the-clock care designed for every age group.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div>
+                    <h3>General Checkup</h3>
+                    <p>Routine physical exams, viral fever treatment, blood pressure monitoring, and preventive care.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-tile red"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+                    <h3>Cardiology</h3>
+                    <p>ECG, Echo, stress testing, and expert heart consultations with senior cardiologists.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-tile teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg></div>
+                    <h3>Pediatrics</h3>
+                    <p>Child nutrition, growth tracking, and complete vaccination schedules for infants and kids.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-tile amber"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg></div>
+                    <h3>Orthopedics</h3>
+                    <p>Fracture care, joint pain management, physiotherapy, and sports injury rehabilitation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c-3.5 0-6 2.5-6 6 0 2.8 1 5.8 2 9 .5 1.5 1.5 3 2.5 3s1.2-2 1.5-4c.3 2 .5 4 1.5 4s2-1.5 2.5-3c1-3.2 2-6.2 2-9 0-3.5-2.5-6-6-6Z"/></svg></div>
+                    <h3>Dental Care</h3>
+                    <p>Root canals, scaling, orthodontics, and painless extractions using modern equipment.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-tile teal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v6l-4.5 9A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9V3"/></svg></div>
+                    <h3>Pathology &amp; Lab</h3>
+                    <p>Blood tests, thyroid profiles, and home sample collection with digital reports in 6 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors & OPD Section -->
+    <section id="doctors" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Live OPD Roster</span>
+                <h2>Available Doctors &amp; OPD Schedule</h2>
+                <p>Search specialists, check real-time availability, and select your preferred doctor in one click.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-input-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="doctorSearch" placeholder="Search doctor by name or specialty..." oninput="renderDoctors()">
+                </div>
+                <div class="filter-pills" id="deptFilterPills"></div>
+            </div>
+
+            <div class="doctors-grid" id="doctorsGrid"></div>
+
+            <!-- Dynamic Weekly OPD Table -->
+            <div class="table-card">
+                <div class="table-card-head">
+                    <h3 style="color:var(--navy);font-size:1.1rem;">Weekly OPD Timings &amp; Consultation Rooms</h3>
+                    <span class="badge badge-blue">Live Synced with Hospital Desk</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="clean-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor Name</th>
+                                <th>Department</th>
+                                <th>Days Available</th>
+                                <th>OPD Hours</th>
+                                <th>Room No.</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="opdTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preventive Health Packages -->
+    <section id="packages" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Preventive Diagnostics</span>
+                <h2>Health Checkup Packages</h2>
+                <p>Transparent lab packages with home collection options and complimentary doctor consultation.</p>
+            </div>
+            <div class="packages-grid" id="packagesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Emergency Ambulance Dispatch Section -->
+    <section id="ambulance" class="ambulance-section">
+        <div class="ambulance-grid">
+            <div class="ambulance-info">
+                <div class="radar-wrap">
+                    <span class="radar-ring"></span>
+                    24/7 RAPID RESPONSE CONTROL ROOM
+                </div>
+                <h2>Emergency Ambulance Dispatch</h2>
+                <p>Need immediate medical transport in Ghaziabad, Muradnagar, Modinagar, or Delhi-NCR? Submit your pickup landmark for instant fleet dispatch with live tracking.</p>
+                <div class="call-cards">
+                    <a href="tel:108" class="glass-call">
+                        <small>National Helpline</small>
+                        <strong>Dial 108</strong>
+                    </a>
+                    <a href="tel:+911204567890" class="glass-call">
+                        <small>CareHealth Direct</small>
+                        <strong>+91 120 456 7890</strong>
+                    </a>
+                </div>
+                <p style="font-size:0.88rem;color:#fda4af;margin-bottom:0;">Equipped with Medical Oxygen, ICU Ventilators, Cardiac Defibrillators, and Trained Paramedics.</p>
+            </div>
+
+            <div class="amb-form-card">
+                <h3>Request Immediate Dispatch</h3>
+                <form id="ambulanceForm" onsubmit="handleAmbulanceSubmit(event)">
+                    <div class="form-group">
+                        <label>Select Ambulance Type</label>
+                        <div class="amb-type-grid" id="ambTypeGrid">
+                            <div class="amb-type-card selected" onclick="selectAmbType('BLS', this)">
+                                <strong>BLS</strong><small>Oxygen &amp; First Aid</small>
+                            </div>
+                            <div class="amb-type-card" onclick="selectAmbType('ALS', this)">
+                                <strong>ALS / ICU</strong><small>Ventilator &amp; Cardiac</small>
+                            </div>
+                            <div class="amb-type-card" onclick="selectAmbType('PTV', this)">
+                                <strong>Transport</strong><small>Non-Emergency</small>
+                            </div>
+                        </div>
+                        <input type="hidden" id="ambTypeInput" value="BLS">
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="ambPatientName">Patient / Caller Name</label>
+                            <input type="text" id="ambPatientName" class="form-control" placeholder="Enter full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ambPhone">Emergency Mobile (10-digit)</label>
+                            <input type="tel" id="ambPhone" class="form-control" placeholder="9876543210" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ambPickup">Exact Pickup Address / Landmark</label>
+                        <input type="text" id="ambPickup" class="form-control" placeholder="e.g., Near KIET Main Gate, NH-58, Ghaziabad" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger btn-full">Dispatch Ambulance Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section id="appointment" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Zero-Queue Scheduling</span>
+                <h2>Book a Doctor Appointment</h2>
+                <p>Reserve your in-clinic slot or video consultation and receive an instant digital QR token.</p>
+            </div>
+
+            <div class="booking-card">
+                <form id="appointmentForm" onsubmit="handleAppointmentSubmit(event)">
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="aptName">Patient Full Name</label>
+                            <input type="text" id="aptName" class="form-control" placeholder="Enter patient's full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="aptAge">Patient Age</label>
+                            <input type="number" id="aptAge" class="form-control" min="0" max="120" placeholder="e.g., 26" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="aptGender">Gender</label>
+                            <select id="aptGender" class="form-control" required>
+                                <option value="">-- Select Gender --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="aptContact">Mobile Number (10-digit)</label>
+                            <input type="tel" id="aptContact" class="form-control" placeholder="9876543210" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aptSelection">Select Doctor or Health Package</label>
+                        <select id="aptSelection" class="form-control" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Consultation Mode</label>
+                        <div class="mode-cards">
+                            <label class="mode-card selected" onclick="selectMode(this, 'In-Clinic')">
+                                <input type="radio" name="aptMode" value="In-Clinic" checked>
+                                <div><strong>In-Clinic Visit</strong><small>Visit hospital OPD room directly</small></div>
+                            </label>
+                            <label class="mode-card" onclick="selectMode(this, 'Video')">
+                                <input type="radio" name="aptMode" value="Video">
+                                <div><strong>Video Consultation</strong><small>Connect online with specialist</small></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="aptDate">Preferred Date</label>
+                            <input type="date" id="aptDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="aptTime">Preferred Time Slot</label>
+                            <input type="time" id="aptTime" class="form-control" value="10:30" required>
+                            <div class="slot-chips">
+                                <button type="button" class="slot-chip" onclick="pickSlot(this,'09:30')">09:30 AM</button>
+                                <button type="button" class="slot-chip" onclick="pickSlot(this,'11:00')">11:00 AM</button>
+                                <button type="button" class="slot-chip" onclick="pickSlot(this,'14:00')">02:00 PM</button>
+                                <button type="button" class="slot-chip" onclick="pickSlot(this,'17:00')">05:00 PM</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aptSymptoms">Brief Symptoms / Reason for Visit (Optional)</label>
+                        <textarea id="aptSymptoms" class="form-control" rows="3" placeholder="Describe fever, chest pain, routine checkup, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Confirm Appointment &amp; Generate Token</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Help Desk</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers regarding online slots, payments, and emergency transport.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Do I need to pay online while booking an appointment?</summary>
+                    <p>No, online booking is completely free. You can pay the consultation fee at the hospital reception counter via UPI, Card, or Cash when you arrive.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How fast can an emergency ambulance reach my location?</summary>
+                    <p>Within Ghaziabad, Muradnagar, and Modinagar (NH-58 corridor), our ambulances typically arrive within 15 to 20 minutes of dispatch.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What documents should I bring for my OPD visit?</summary>
+                    <p>Please carry a valid government photo ID along with any previous prescriptions or lab reports relevant to your consultation.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is fasting required for the Health Checkup Packages?</summary>
+                    <p>Yes, 10–12 hours of overnight fasting (plain water allowed) is recommended for accurate blood sugar and lipid profile results.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Reach Us</span>
+                <h2>Contact &amp; Hospital Location</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h4>Hospital Campus</h4>
+                    <p>KIET Deemed To Be University, Delhi-NCR, Ghaziabad–Meerut Road (NH-58), Ghaziabad, Uttar Pradesh - 201206</p>
+                </div>
+                <div class="contact-card">
+                    <h4>Email Support</h4>
+                    <p>support@carehealth.com<br>emergency@carehealth.com</p>
+                </div>
+                <div class="contact-card">
+                    <h4>24/7 Helplines</h4>
+                    <p>Reception: +91 123 456 7890<br>Direct Emergency: +91 120 456 7890<br>National Ambulance: 108</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 CareHealth Appointment Scheduling &amp; Hospital Management System. Designed for MCA Project.</p>
+    </footer>
+</div>
+
+<!-- =================================================================
+     OWNER (HOSPITAL MANAGEMENT) EXECUTIVE DASHBOARD
+================================================================== -->
+<div id="ownerDashboard" class="owner-shell hidden">
+    <aside class="owner-sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark" style="width:34px;height:34px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <div>
+                <div>CareHealth</div>
+                <small style="font-size:0.7rem;color:#94a3b8;font-weight:600;display:block;">HOSPITAL ADMIN</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="side-btn active" data-tab="overview" onclick="switchOwnerTab('overview')">
+                <span>Overview</span>
+            </button>
+            <button class="side-btn" data-tab="appointments" onclick="switchOwnerTab('appointments')">
+                <span>Appointments</span>
+                <span class="side-count" id="sideAptCount">0</span>
+            </button>
+            <button class="side-btn" data-tab="ambulance" onclick="switchOwnerTab('ambulance')">
+                <span>Ambulance Dispatch</span>
+                <span class="side-count alert" id="sideAmbCount">0</span>
+            </button>
+            <button class="side-btn" data-tab="doctors" onclick="switchOwnerTab('doctors')">
+                <span>Doctors &amp; OPD</span>
+            </button>
+            <button class="side-btn" data-tab="packages" onclick="switchOwnerTab('packages')">
+                <span>Health Packages</span>
+            </button>
+            <button class="side-btn" data-tab="billing" onclick="switchOwnerTab('billing')">
+                <span>Billing &amp; Revenue</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-outline btn-sm btn-full" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="viewPatientSite()">View Patient Portal</button>
+            <button class="btn btn-danger btn-sm btn-full" onclick="logout()">Sign Out</button>
+        </div>
+    </aside>
+
+    <div class="owner-main">
+        <div class="owner-topbar">
+            <div>
+                <h2 id="ownerTabTitle" style="font-size:1.3rem;color:var(--navy);">Hospital Operations Overview</h2>
+                <small style="color:var(--muted);" id="ownerClock">Loading time...</small>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
+                <span class="badge badge-blue" id="ownerAdminBadge">Admin Logged In</span>
+            </div>
+        </div>
+
+        <div class="owner-content">
+            <!-- TAB 1: OVERVIEW -->
+            <div id="tab-overview" class="owner-tab">
+                <div id="ownerEmergencyAlert"></div>
+                <div class="kpi-grid" id="ownerKpiGrid"></div>
+                <div class="charts-grid">
+                    <div class="panel-card">
+                        <div class="panel-head"><h3 style="font-size:1rem;">Bookings by Department</h3></div>
+                        <div id="deptChart"></div>
+                    </div>
+                    <div class="panel-card">
+                        <div class="panel-head"><h3 style="font-size:1rem;">Revenue by Payment Mode</h3></div>
+                        <div id="paymentChart"></div>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h3 style="font-size:1rem;">Recent Activity Feed</h3>
+                        <button class="btn btn-outline btn-sm" onclick="switchOwnerTab('appointments')">Manage All →</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="clean-table">
+                            <thead><tr><th>Token</th><th>Patient</th><th>Doctor / Package</th><th>Date &amp; Time</th><th>Status</th><th>Payment</th></tr></thead>
+                            <tbody id="recentActivityBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: APPOINTMENTS -->
+            <div id="tab-appointments" class="owner-tab hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <input type="text" id="ownerAptSearch" class="form-control" style="max-width:300px;" placeholder="Search patient, phone, token..." oninput="renderOwnerAppointments()">
+                        <select id="ownerAptStatusFilter" class="form-control" style="max-width:200px;" onchange="renderOwnerAppointments()">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Token</th><th>Patient</th><th>Doctor / Package</th><th>Schedule</th><th>Fee &amp; Payment</th><th>Status</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ownerAptTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: AMBULANCE DISPATCH -->
+            <div id="tab-ambulance" class="owner-tab hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h3 style="font-size:1.05rem;">Live Emergency Dispatch Control</h3>
+                        <span class="badge badge-red">24/7 Priority Queue</span>
+                    </div>
+                    <div id="ownerAmbList" style="display:flex;flex-direction:column;gap:1rem;"></div>
+                </div>
+            </div>
+
+            <!-- TAB 4: DOCTORS & OPD -->
+            <div id="tab-doctors" class="owner-tab hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h3 style="font-size:1.05rem;">Manage Specialists &amp; OPD Schedule</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openDoctorModal()">+ Add Doctor</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="clean-table">
+                            <thead>
+                                <tr><th>Doctor</th><th>Department</th><th>Timing &amp; Days</th><th>Room</th><th>Fee</th><th>Availability</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody id="ownerDocTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: HEALTH PACKAGES -->
+            <div id="tab-packages" class="owner-tab hidden">
+                <div class="panel-card">
+                    <div class="panel-head">
+                        <h3 style="font-size:1.05rem;">Preventive Health Checkup Packages</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openPackageModal()">+ Add Package</button>
+                    </div>
+                    <div id="ownerPkgGrid" class="packages-grid"></div>
+                </div>
+            </div>
+
+            <!-- TAB 6: BILLING & REVENUE -->
+            <div id="tab-billing" class="owner-tab hidden">
+                <div class="kpi-grid" id="billingKpiGrid"></div>
+                <div class="panel-card">
+                    <div class="panel-head"><h3 style="font-size:1.05rem;">Billing &amp; Settlement Ledger</h3></div>
+                    <div class="table-responsive">
+                        <table class="clean-table">
+                            <thead><tr><th>Token</th><th>Patient</th><th>Service</th><th>Amount</th><th>Status</th><th>Mode</th><th>Quick Collect</th></tr></thead>
+                            <tbody id="billingTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =================================================================
+     MODALS
+================================================================== -->
+
+<!-- Split-Panel Auth Modal -->
+<div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-box auth-modal-box">
+        <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+        <div class="auth-side">
+            <div>
+                <div class="brand" style="color:#fff;">
+                    <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span>
+                    CareHealth
+                </div>
+                <h3 id="authSideHeading">Welcome to CareHealth Portal</h3>
+                <p id="authSideSub">Access digital OPD tokens, track ambulance dispatch live, or manage hospital operations.</p>
+                <ul class="auth-perks">
+                    <li>✓ Instant Digital QR Appointment Pass</li>
+                    <li>✓ 4-Step Live Ambulance Status Tracker</li>
+                    <li>✓ Real-time Hospital Desk Sync</li>
+                </ul>
+            </div>
+            <small style="color:#94a3b8;">Delhi-NCR Multi-Specialty Network</small>
+        </div>
+
+        <div class="auth-body">
+            <div class="role-tabs">
+                <button type="button" class="role-tab active" id="roleTabPatient" onclick="switchAuthRole('patient')">Patient Portal</button>
+                <button type="button" class="role-tab" id="roleTabOwner" onclick="switchAuthRole('owner')">Owner / Admin</button>
+            </div>
+
+            <div class="demo-banner">
+                <div id="demoCredText"><strong>Demo:</strong> patient@carehealth.com / patient123</div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillDemoCredentials()">Fill Demo</button>
+            </div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group hidden" id="regNameGroup">
+                    <label for="authName">Full Name</label>
+                    <input type="text" id="authName" class="form-control" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="authEmail">Email Address</label>
+                    <input type="email" id="authEmail" class="form-control" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Sign In as Patient</button>
+            </form>
+
+            <div id="authSwitchWrap" style="text-align:center;margin-top:1rem;font-size:0.86rem;color:var(--muted);">
+                New patient? <a href="javascript:void(0)" style="color:var(--primary);font-weight:700;" onclick="toggleRegisterMode()">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Digital QR Receipt Modal -->
+<div id="receiptModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:480px;">
+        <button class="modal-close no-print" onclick="closeModal('receiptModal')">&times;</button>
+        <div class="receipt-head">
+            <span class="badge badge-green" style="margin-bottom:0.5rem;">CONFIRMED</span>
+            <h3 id="receiptTitle">Booking Confirmed</h3>
+            <p style="font-size:0.85rem;color:#dbeafe;" id="receiptSubtitle">Show this digital pass at the hospital desk</p>
+        </div>
+        <div class="receipt-body">
+            <div class="qr-row">
+                <div>
+                    <small style="color:var(--muted);font-weight:600;">DIGITAL TOKEN ID</small>
+                    <div id="receiptToken" style="font-size:1.4rem;font-weight:800;color:var(--navy);">CH-1001</div>
+                    <small style="color:var(--teal);font-weight:600;">Verified by CareHealth Desk</small>
+                </div>
+                <!-- Crisp SVG QR Visual -->
+                <svg width="68" height="68" viewBox="0 0 28 28" fill="#0a192f">
+                    <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm14-2h8v8h-8V2zm2 2v4h4V4h-4zM2 18h8v8H2v-8zm2 2v4h4v-4H4zm8-14h2v2h-2V6zm2 2h2v4h-2V8zm-2 4h2v2h-2v-2zm4 0h4v2h-4v-2zm6 0h2v4h-2v-4zm-10 4h4v2h-4v-2zm6 2h2v4h-2v-4zm-4 4h2v4h-2v-4zm6 0h4v4h-4v-4zm-8-2h2v2h-2v-2z"/>
+                </svg>
+            </div>
+            <div class="receipt-rows" id="receiptDetails"></div>
+            <div class="no-print" style="display:flex;gap:0.75rem;">
+                <button class="btn btn-outline btn-full" onclick="window.print()">Print Pass</button>
+                <button class="btn btn-primary btn-full" onclick="closeModal('receiptModal')">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Patient My Bookings & Live Tracking Modal -->
+<div id="myBookingsModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:720px;padding:1.75rem;">
+        <button class="modal-close" onclick="closeModal('myBookingsModal')">&times;</button>
+        <h3 style="color:var(--navy);margin-bottom:0.25rem;">My Bookings &amp; Live Tracking</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:1.25rem;">Updates live whenever the hospital management desk confirms or dispatches your request.</p>
+        <div id="myBookingsContent"></div>
+    </div>
+</div>
+
+<!-- Owner Add/Edit Doctor Modal -->
+<div id="doctorFormModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="padding:1.85rem;">
+        <button class="modal-close" onclick="closeModal('doctorFormModal')">&times;</button>
+        <h3 id="docModalTitle" style="margin-bottom:1.2rem;color:var(--navy);">Add Specialist Doctor</h3>
+        <form onsubmit="saveDoctor(event)">
+            <input type="hidden" id="editDocId">
+            <div class="form-grid-2">
+                <div class="form-group"><label>Doctor Name</label><input type="text" id="docNameInput" class="form-control" required placeholder="Dr. Full Name"></div>
+                <div class="form-group"><label>Department</label><input type="text" id="docDeptInput" class="form-control" required placeholder="e.g., Cardiology"></div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group"><label>Qualification</label><input type="text" id="docQualInput" class="form-control" required placeholder="MBBS, MD"></div>
+                <div class="form-group"><label>Experience (Years)</label><input type="number" id="docExpInput" class="form-control" required min="1" value="8"></div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group"><label>OPD Timing</label><input type="text" id="docTimingInput" class="form-control" required placeholder="09:00 AM - 02:00 PM"></div>
+                <div class="form-group"><label>Days Available</label><input type="text" id="docDaysInput" class="form-control" required placeholder="Mon - Sat"></div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group"><label>Room No.</label><input type="text" id="docRoomInput" class="form-control" required placeholder="Room 101 (Ground Floor)"></div>
+                <div class="form-group"><label>Consultation Fee (₹)</label><input type="number" id="docFeeInput" class="form-control" required min="100" value="600"></div>
+            </div>
+            <div class="form-group">
+                <label>Availability Status</label>
+                <select id="docStatusInput" class="form-control">
+                    <option value="Available Today">Available Today</option>
+                    <option value="Evening OPD Only">Evening OPD Only</option>
+                    <option value="On Leave">On Leave</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Save Doctor</button>
+        </form>
+    </div>
+</div>
+
+<!-- Owner Add/Edit Package Modal -->
+<div id="packageFormModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="padding:1.85rem;">
+        <button class="modal-close" onclick="closeModal('packageFormModal')">&times;</button>
+        <h3 id="pkgModalTitle" style="margin-bottom:1.2rem;color:var(--navy);">Add Health Package</h3>
+        <form onsubmit="savePackage(event)">
+            <input type="hidden" id="editPkgId">
+            <div class="form-grid-2">
+                <div class="form-group"><label>Package Name</label><input type="text" id="pkgNameInput" class="form-control" required placeholder="e.g., Executive Heart Check"></div>
+                <div class="form-group"><label>Price (₹)</label><input type="number" id="pkgPriceInput" class="form-control" required min="100" value="1499"></div>
+            </div>
+            <div class="form-group">
+                <label>Included Tests (one per line)</label>
+                <textarea id="pkgFeaturesInput" class="form-control" rows="5" required placeholder="Complete Blood Count&#10;Lipid Profile&#10;Free Doctor Consultation"></textarea>
+            </div>
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+                    <input type="checkbox" id="pkgPopularInput"> Mark as "Most Popular" Featured Card
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Save Package</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
